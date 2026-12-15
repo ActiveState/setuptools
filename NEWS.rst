@@ -1,3 +1,34 @@
+v82.0.1.post2
+=============
+
+ActiveState security release: backports the fixes from v84.1.0
+(pypa/setuptools#5329) while keeping Python 3.9 support.
+
+Bugfixes
+--------
+
+- ``setuptools.archive_util`` no longer extracts archive members outside of the
+  requested extraction directory. Both the tar and zip formats specify ``/`` as
+  the only path separator, but the guard against ``..`` components split member
+  names on ``/`` alone, so a name such as ``..\escaped.txt`` was treated as a
+  single component and then resolved as a traversal by the filesystem on
+  Windows. Member names containing a backslash, a drive letter, or a UNC prefix
+  are now rejected, as are members whose resolved destination falls outside the
+  extraction directory -- see GHSA-grgh-hr87-3jpw.
+
+- ``Wheel.install_as_egg`` no longer creates namespace package directories
+  outside of the destination egg directory. Entries in a wheel's
+  ``namespace_packages.txt`` were split on ``.`` and passed straight to
+  ``os.path.join``, so an entry that was absolute, drive-qualified, or UNC
+  discarded the destination and placed an ``__init__.py`` at a path chosen by
+  the wheel. Namespace entries are now validated as dotted module names on
+  every platform -- see GHSA-xmj3-9gf7-h52w.
+
+  This code path is reached only by the deprecated ``setup_requires``
+  mechanism when ``setup()`` is invoked outside a PEP 517 frontend; the
+  setuptools build backend never reaches it.
+
+
 v82.0.1.post1
 =============
 
