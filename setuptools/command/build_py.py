@@ -131,9 +131,12 @@ class build_py(orig.build_py, Mixin2to3):
                 outf, copied = self.copy_file(srcfile, target)
                 make_writable(target)
                 srcfile = os.path.abspath(srcfile)
-                if (copied and
-                        srcfile in self.distribution.convert_2to3_doctests):
-                    self.__doctests_2to3.append(outf)
+                try:
+                    if (copied and srcfile in
+                            self.distribution.convert_2to3_doctests):
+                        self.__doctests_2to3.append(outf)
+                except AttributeError:
+                    pass
 
     def analyze_manifest(self):
         self.manifest_files = mf = {}

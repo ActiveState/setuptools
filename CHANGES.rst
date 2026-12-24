@@ -1,3 +1,17 @@
+v59.8.0.post1
+-------------
+
+
+Changes
+^^^^^^^
+* Bring back ``use_2to3`` and the related keywords, which v58.0.0 removed, for
+  projects that still convert their source with 2to3 when they are built.
+* Move ``lib2to3_ex`` into the ``setuptools`` package. It could not be imported,
+  so ``use_2to3`` was accepted but nothing was converted.
+* ``build_py`` no longer fails when the distribution has no
+  ``convert_2to3_doctests``.
+
+
 v59.8.0
 -------
 
